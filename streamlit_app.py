@@ -1,6 +1,6 @@
 import streamlit as st
 import numpy as np
-import matplotlib.pyplot as plt
+# import matplotlib.pyplot as plt
 
 # ==========================================
 # KONFIGURASI HALAMAN
@@ -121,33 +121,33 @@ with tab_simulasi:
         else:
             st.error("🌸 Warna Indikator PP: **Merah Muda (Pink)**")
 
-    with col_grafik:
-        try:
-            # Generate data kurva dari 0 sampai 60 mL
-            vol_basa_arr = np.linspace(0, 60, 500)
-            ph_arr = [hitung_ph(v) for v in vol_basa_arr]
+    # with col_grafik:
+    #     try:
+    #         # Generate data kurva dari 0 sampai 60 mL
+    #         vol_basa_arr = np.linspace(0, 60, 500)
+    #         ph_arr = [hitung_ph(v) for v in vol_basa_arr]
 
-            fig, ax = plt.subplots(figsize=(8, 5))
-            ax.plot(vol_basa_arr, ph_arr, color="#0D9488", linewidth=2.5, label="Kurva Titrasi")
+    #         fig, ax = plt.subplots(figsize=(8, 5))
+    #         ax.plot(vol_basa_arr, ph_arr, color="#0D9488", linewidth=2.5, label="Kurva Titrasi")
 
-            # Garis bantu titik ekivalen
-            ax.axvline(x=v_ekivalen, color="#94A3B8", linestyle="--", label=f"Titik Ekivalen ({v_ekivalen:.1f} mL)")
-            ax.axhline(y=7.0, color="#CBD5E1", linestyle=":")
+    #         # Garis bantu titik ekivalen
+    #         ax.axvline(x=v_ekivalen, color="#94A3B8", linestyle="--", label=f"Titik Ekivalen ({v_ekivalen:.1f} mL)")
+    #         ax.axhline(y=7.0, color="#CBD5E1", linestyle=":")
 
-            # Titik posisi volume uji pengguna saat ini
-            ax.scatter([v_basa_uji], [ph_saat_ini], color="#FF4B4B", s=100, zorder=5, label="Posisi Saat Ini")
+    #         # Titik posisi volume uji pengguna saat ini
+    #         ax.scatter([v_basa_uji], [ph_saat_ini], color="#FF4B4B", s=100, zorder=5, label="Posisi Saat Ini")
 
-            ax.set_title("Grafik Perubahan pH terhadap Volume Penambahan NaOH", fontsize=12, fontweight="bold")
-            ax.set_xlabel("Volume NaOH Ditambahkan (mL)", fontsize=10)
-            ax.set_ylabel("pH Larutan", fontsize=10)
-            ax.set_ylim(0, 14)
-            ax.set_xlim(0, 60)
-            ax.grid(True, alpha=0.3)
-            ax.legend(loc="lower right")
+    #         ax.set_title("Grafik Perubahan pH terhadap Volume Penambahan NaOH", fontsize=12, fontweight="bold")
+    #         ax.set_xlabel("Volume NaOH Ditambahkan (mL)", fontsize=10)
+    #         ax.set_ylabel("pH Larutan", fontsize=10)
+    #         ax.set_ylim(0, 14)
+    #         ax.set_xlim(0, 60)
+    #         ax.grid(True, alpha=0.3)
+    #         ax.legend(loc="lower right")
 
-            st.pyplot(fig)
-        except Exception as e:
-            st.error(f"Terjadi kesalahan saat menggambar grafik: {e}")
+    #         st.pyplot(fig)
+    #     except Exception as e:
+    #         st.error(f"Terjadi kesalahan saat menggambar grafik: {e}")
 
 # ------------------------------------------
 # TAB 3: KUIS INTERAKTIF & PEMBAHASAN
